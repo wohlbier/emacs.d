@@ -19,7 +19,7 @@ Shared Emacs config for my Linux and macOS machines. Works with Emacs 29+.
 mv ~/.emacs ~/.emacs.old 2>/dev/null
 mv ~/.emacs.d ~/.emacs.d.old 2>/dev/null
 
-git clone --recursive <remote-url> ~/.emacs.d
+git clone --recursive ssh://git@code.sei.cmu.edu:7999/~jgwohlbier/emacs.d.git ~/.emacs.d
 # If you forgot --recursive:
 cd ~/.emacs.d && git submodule update --init
 ```
