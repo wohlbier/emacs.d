@@ -48,6 +48,9 @@ eglot starts each server only if it is on the PATH, so install just what a machi
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh   # or on macOS: brew install uv
+
+# or
+brew install uv
 ```
 
 Tools land in `~/.local/bin`; run `uv tool update-shell` if it is not on PATH.
