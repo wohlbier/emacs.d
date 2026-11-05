@@ -47,9 +47,9 @@ eglot starts each server only if it is on the PATH, so install just what a machi
 ### uv (installs the Python-based servers)
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh   # or on macOS: brew install uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# or
+# or on macOS
 brew install uv
 ```
 
@@ -58,6 +58,7 @@ Tools land in `~/.local/bin`; run `uv tool update-shell` if it is not on PATH.
 ### C/C++/CUDA: clangd
 
 ```bash
+which clangd
 sudo apt install clangd        # Ubuntu
 brew install llvm              # macOS (or use Xcode's: xcrun --find clangd)
 ```
