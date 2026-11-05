@@ -1,0 +1,4 @@
+[submodule "lisp/mojo-hl"]
+	path = lisp/mojo-hl
+	url = https://github.com/sei-jgwohlbier/mojo-hl.git
+	branch = lexical-binding

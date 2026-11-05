@@ -4,3 +4,4 @@ auto-save-list/
 idlwave/
 transient/
 local.el
+custom.el
