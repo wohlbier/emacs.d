@@ -40,6 +40,9 @@ version. Update it with `pixi global update emacs`.
 Alternatives: `module avail emacs` on shared or HPC systems, or
 `brew install emacs` on macOS.
 
+Also see section at the bottom for more pixi stuff if you run into network
+issues.
+
 ## New machine setup
 
 ```bash
@@ -156,3 +159,60 @@ git submodule update --remote lisp/mojo-hl
 
 Useful eglot commands: `M-x eglot-reconnect`, `eglot-events-buffer`,
 `eglot-stderr-buffer`, `flymake-show-buffer-diagnostics`.
+
+## pixi
+
+Written 2026-11-05 (blueback: normal network; fran: DREN WCF TLS-inspecting filter).
+
+### Install (normal network)
+
+```bash
+curl -fsSL https://pixi.sh/install.sh | sh        # installs to ~/.pixi/bin
+```
+
+### Install behind a TLS-inspecting filter (fran)
+
+`pixi.sh` / `pixi.prefix.dev` are blocked (TLS handshake reset, curl exit 35),
+but GitHub is reachable. And the filter re-signs TLS with a DoD CA that pixi's
+bundled (webpki) root list doesn't contain, so package downloads fail with
+`invalid peer certificate: UnknownIssuer` until pixi is told to use the system
+CA store.
+
+```bash
+ARCH=$(uname -m)                                   # x86_64 or aarch64
+mkdir -p ~/.pixi/bin && cd ~/.pixi/bin
+curl -fLO https://github.com/prefix-dev/pixi/releases/latest/download/pixi-$ARCH-unknown-linux-musl.tar.gz
+tar xzf pixi-$ARCH-unknown-linux-musl.tar.gz && rm pixi-$ARCH-unknown-linux-musl.tar.gz
+./pixi --version
+
+./pixi config set --global tls-root-certs system   # values: webpki (default) | system
+```
+(or per shell: `export PIXI_TLS_ROOT_CERTS=system`)
+
+PATH (shell rc):
+```bash
+export PATH="$HOME/.pixi/bin:$PATH"
+```
+
+Test:
+```bash
+cd $(mktemp -d) && pixi init . && pixi add python=3.12 && pixi run python -V
+```
+
+If it still says `UnknownIssuer`, the system store lacks the filter CA:
+check `trust list | grep -i -A2 'DoD WCF'`, or try
+`export SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt`.
+Last resort (insecure): `pixi config set --global tls-no-verify true`.
+
+### Update
+
+`pixi self-update` downloads from the blocked host on fran; re-run the
+GitHub download above instead (or the script `tmp_pixi.sh`, which does the
+download, the TLS setting, the PATH line and the test).
+
+### Cache warning (Lustre home)
+
+pixi warns that `~/.cache/rattler` is on a parallel filesystem and redirects
+the cache to `/tmp` for each run (harmless, but re-downloads). To keep one
+cache: `export PIXI_CACHE_DIR=<local or scratch path>` (scratch may be purged
+= re-download, not breakage).
