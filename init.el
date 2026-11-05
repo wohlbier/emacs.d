@@ -64,3 +64,9 @@
 (with-eval-after-load 'eglot
   (add-to-list 'eglot-server-programs '(fortran-mode . ("fortls"))))
 (my/eglot-if "fortls" 'f90-mode-hook 'fortran-mode-hook)
+
+;; Python: pyright. mojo-mode derives from python-mode and inherits its hook,
+;; so only start eglot in actual python-mode buffers.
+(when (executable-find "pyright-langserver")
+  (add-hook 'python-mode-hook
+            (lambda () (when (eq major-mode 'python-mode) (eglot-ensure)))))
