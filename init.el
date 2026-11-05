@@ -70,3 +70,8 @@
 (when (executable-find "pyright-langserver")
   (add-hook 'python-mode-hook
             (lambda () (when (eq major-mode 'python-mode) (eglot-ensure)))))
+
+;;; Markdown: also used by eglot to render hover docs and signatures.
+(add-to-list 'load-path (expand-file-name "lisp/markdown-mode" user-emacs-directory))
+(require 'markdown-mode)
+(setq eldoc-echo-area-use-multiline-p t)

@@ -2,3 +2,6 @@
 	path = lisp/mojo-hl
 	url = https://github.com/sei-jgwohlbier/mojo-hl.git
 	branch = lexical-binding
+[submodule "lisp/markdown-mode"]
+	path = lisp/markdown-mode
+	url = https://github.com/jrblevin/markdown-mode
