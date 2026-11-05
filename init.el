@@ -50,3 +50,17 @@
                  `(mojo-mode . (,(expand-file-name "bazel-bin/Mojo/tools/mojo-lsp-server/mojo-lsp-server" my/modular-root)
                                 "-I" ,(expand-file-name "Mojo/stdlib" my/modular-root)))))
   (add-hook 'mojo-mode-hook #'eglot-ensure))
+
+;;; Language servers (eglot): start only where the server is installed.
+(defun my/eglot-if (program &rest hooks)
+  "Run `eglot-ensure' in HOOKS if PROGRAM is on the PATH."
+  (when (executable-find program)
+    (dolist (hook hooks) (add-hook hook #'eglot-ensure))))
+
+;; C/C++/CUDA: clangd. Real projects need a compile_commands.json at the root.
+(my/eglot-if "clangd" 'c-mode-hook 'c++-mode-hook)
+
+;; Fortran: fortls. Eglot maps f90-mode by default; add fixed-form too.
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs '(fortran-mode . ("fortls"))))
+(my/eglot-if "fortls" 'f90-mode-hook 'fortran-mode-hook)
