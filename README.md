@@ -29,6 +29,7 @@ Then create `~/.emacs.d/local.el` (see below) and install the language servers y
 ## local.el
 
 ```elisp
+;;; local.el --- machine-specific settings  -*- lexical-binding: t; -*-
 ;; Path to the Modular source checkout (enables the Mojo language server).
 (setq my/modular-root "~/modular")   ; Mac: "~/Desktop/devel/modular"
 
