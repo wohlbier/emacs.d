@@ -9,8 +9,36 @@ Shared Emacs config for my Linux and macOS machines. Works with Emacs 29+.
 | `init.el` | yes | Shared config |
 | `lisp/` | yes | Hand-installed packages |
 | `lisp/mojo-hl/` | submodule | Mojo mode (my fork, branch `lexical-binding`) |
+| `lisp/markdown-mode/` | submodule | Markdown mode; eglot uses it to render hover docs |
 | `local.el` | no | Per-machine settings: paths, proxy |
 | `custom.el` | no | Customize's auto-generated settings |
+
+## Requirements: Emacs 29 or newer
+
+```bash
+emacs --version | head -1
+```
+
+Emacs 29 is the first version with eglot and `use-package` built in, and the
+bundled packages use 29-only functions. On older versions startup fails with
+errors like `Symbol's function definition is void: defvar-keymap`.
+
+If the system Emacs is older (RHEL-family boxes often ship 27 or 28), install a
+user-local one with pixi, which installs conda-forge packages under your home
+directory. No sudo needed.
+
+```bash
+curl -fsSL https://pixi.sh/install.sh | sh
+# open a new shell so ~/.pixi/bin is on PATH, then:
+pixi global install emacs
+emacs --version | head -1
+```
+
+`~/.pixi/bin` comes before `/usr/bin` on PATH, so plain `emacs` runs the new
+version. Update it with `pixi global update emacs`.
+
+Alternatives: `module avail emacs` on shared or HPC systems, or
+`brew install emacs` on macOS.
 
 ## New machine setup
 
@@ -111,8 +139,19 @@ cd "$MODULAR_ROOT" && ./bazelw build //Mojo/tools/mojo-lsp-server:mojo-lsp-serve
 
 ## Maintenance
 
+A plain `git pull` updates the submodule pointers but not the submodules
+themselves. Pull with:
+
 ```bash
-git submodule update --remote lisp/mojo-hl   # pull new commits from the fork's branch
+git pull --recurse-submodules
+# or make it the default once per machine:
+git config --global submodule.recurse true
+```
+
+To pull new commits from a submodule's tracked branch:
+
+```bash
+git submodule update --remote lisp/mojo-hl
 ```
 
 Useful eglot commands: `M-x eglot-reconnect`, `eglot-events-buffer`,
