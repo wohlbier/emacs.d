@@ -26,6 +26,7 @@
       (delete-blank-lines))))
 (add-hook 'before-save-hook #'delete-trailing-whitespace)
 (add-hook 'before-save-hook #'remove-trailing-blank-lines)
+(add-hook 'text-mode-hook #'turn-on-auto-fill)
 
 ;; GUI frames: no tool bar, fixed size and position.
 (when (display-graphic-p)
